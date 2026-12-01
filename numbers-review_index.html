@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Numbers Listening Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly drill, quick and tactile; sister page of the phone-number trainer
+IDEA: a station ticket machine: you hear the fare or time, you key it in
+PICTURE: the teal machine panel with the big play button and the answer display
+COLOUR and TYPE: machine teal field, white memo, one amber accent; M PLUS Rounded for numbers
+LAYOUT: one column: topic chips, machine panel, settings and score, analysis, reading chart
+*/
+:root{color-scheme:light dark;--bg:light-dark(#edf3f5,#0e181c);--ink:light-dark(#12202a,#e8f1f4);--teal:light-dark(#1d7a8c,#1a6474);--teal2:light-dark(#155d6b,#124a56);--memo:light-dark(#ffffff,#16242a);--line:light-dark(#d4e1e5,#29393f);--amber:#f2a516;--bad:light-dark(#c8321f,#ff7a66);--good:light-dark(#1f8a55,#6fdca3);--mute:light-dark(#566870,#9fb2b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.tb{display:flex;gap:8px;justify-content:flex-end}
+h1{font:700 28px/1.15 "Noto Sans SC",system-ui,sans-serif;margin:4px 0 0;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.mode{white-space:nowrap;text-align:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--teal);background:transparent;color:var(--teal);font:600 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.mode[aria-pressed=true]{background:#c8321f;border-color:#c8321f;color:#fff}
+.exambar{display:none;background:#c8321f;color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-size:14px;font-weight:600}
+body.exam .exambar{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--memo);color:var(--mute);font:600 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;background:var(--memo);border:1px solid var(--line);border-radius:16px;padding:5px}
+.modes button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--mute);font:600 14px/1.2 "Noto Sans SC",sans-serif;cursor:pointer;padding:4px}
+.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.opts button{min-height:56px;border-radius:12px;border:2px solid #86b4bd;background:rgba(255,255,255,.6);color:#123;font:800 22px/1.1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;padding:6px}
+.opts button small{font:600 12px "Noto Sans SC",sans-serif;color:#3f6670;margin-right:6px}
+.opts button.ok{background:#c9f0d9;border-color:#14794a}.opts button.no{background:#ffd9d3;border-color:#c8321f}
+.opts button:disabled{cursor:default}
+.prompt{width:100%;font:800 clamp(30px,9vw,44px)/1.1 "M PLUS Rounded 1c",sans-serif;color:#123;margin-bottom:6px}
+.ans input.kin{width:100%;max-width:22em;font:700 22px "M PLUS Rounded 1c","Noto Sans SC",sans-serif;text-align:left;padding:8px 10px}
+.ans .res.kin{font-size:22px}
+.panel{background:linear-gradient(160deg,var(--teal),var(--teal2));border-radius:28px;padding:22px 18px 20px;color:#fff;box-shadow:0 10px 0 var(--teal2),0 18px 30px rgba(0,0,0,.18);text-align:center}
+.screen{background:#ddf0f3;color:#123;border-radius:14px;padding:12px 10px 14px;margin-bottom:18px;box-shadow:inset 0 3px 0 rgba(0,0,0,.12)}
+.qno{font:600 13px "Noto Sans SC",sans-serif;color:#3f6670;margin:0 0 8px}
+.ans{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px;font:800 clamp(22px,7vw,32px)/1.1 "M PLUS Rounded 1c",sans-serif;min-height:48px}
+.ans .u{font:700 18px "Noto Sans SC",sans-serif;color:#3f6670}
+.ans input{font:inherit;color:#123;background:rgba(255,255,255,.55);border:0;border-bottom:3px solid #86b4bd;border-radius:8px 8px 0 0;padding:4px 6px;text-align:center;width:2.2em}
+.ans input.w{width:6.2em}
+.ans input:focus{outline:none;border-color:var(--teal);background:rgba(29,122,140,.16)}
+.ans .res{padding:2px 6px;border-radius:8px}
+.ans .res.ok{color:#14794a}.ans .res.no{color:#c8321f;text-decoration:line-through;text-decoration-thickness:2px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
+.wk button{min-height:56px;border-radius:12px;border:2px solid #86b4bd;background:rgba(255,255,255,.6);color:#123;font:800 20px/1.1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;padding:4px 0}
+.wk button small{display:block;font:600 11px "Noto Sans SC",sans-serif;color:#3f6670}
+.wk button.ok{background:#c9f0d9;border-color:#14794a}.wk button.no{background:#ffd9d3;border-color:#c8321f}
+.wk button:disabled{cursor:default}
+.kana{font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif;color:#355;margin-top:10px;min-height:22px;overflow-wrap:anywhere}
+.big{width:120px;height:124px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-grid;place-items:start center;padding-top:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.big .face{width:96px;height:96px;border-radius:50%;background:var(--amber);color:#2a1a00;font:700 15px/1.2 "Noto Sans SC",sans-serif;box-shadow:0 6px 0 #b67a07;display:grid;place-items:center;align-content:center;gap:2px;pointer-events:none}
+.big svg{width:30px;height:30px}
+.big:active .face{transform:translateY(4px);box-shadow:0 2px 0 #b67a07}
+.big:disabled .face{background:#c9c2b0;box-shadow:0 6px 0 #9b9585;color:#5d574a}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.btn.solid{background:#fff;color:var(--teal2);border-color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.memo{background:var(--memo);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+label{font-weight:600;display:block;margin-bottom:8px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.msg{min-height:24px;font-weight:600}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.set div{display:flex;flex-direction:column;gap:6px}
+select{font:16px "Noto Sans SC",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--memo);color:var(--ink);padding:0 8px}
+.score{display:flex;gap:18px;margin-top:16px;color:var(--mute);font-size:14px;flex-wrap:wrap;align-items:center}
+.score b{color:var(--ink);font:800 20px "M PLUS Rounded 1c",sans-serif;margin-right:4px}
+.clear{margin-left:auto;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--mute);font:14px "Noto Sans SC",sans-serif;cursor:pointer}
+.ana h2{font:700 19px/1.25 "Noto Sans SC",system-ui,sans-serif;margin:0 0 10px}
+.ana h3{font-size:15px;margin:16px 0 6px}
+.ana .sum{background:light-dark(#fff4d6,#3a2e12);border-radius:10px;padding:10px 12px;font-weight:600}
+.ana .muted{color:var(--mute);margin:0;font-size:14px}
+.ana .r{display:grid;grid-template-columns:10em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.ana .r .t{line-height:1.3}
+.ana .r .n{text-align:right;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.ana .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.ana .bar i{display:block;height:100%;background:var(--bad);border-radius:5px}
+.ana ul{margin:4px 0;padding-left:1.2em;font-size:14px}
+.tip{font-size:14px;color:var(--mute);margin-top:18px}
+.tip h3{font-size:15px;color:var(--ink);margin:14px 0 4px}
+.tip .scroll{overflow-x:auto}
+.tip table{border-collapse:collapse;font:500 14px/1.4 "M PLUS Rounded 1c","Noto Sans SC",sans-serif}
+.tip td{padding:2px 12px 2px 0;white-space:nowrap}
+.tip td b{color:var(--bad)}
+.warn{background:#fff4d6;color:#5b3d00;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;display:none}
+.sister{display:inline-block;margin-top:12px;color:var(--teal);font-weight:600}
+@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr)}.ana .r{grid-template-columns:8em minmax(0,1fr) 4.6em}.wk button{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.big:active .face{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="tb"><button class="mode" id="lang" type="button" style="width:96px"></button><button class="mode" id="exam" type="button" aria-pressed="false" style="width:168px"></button></div>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+</div>
+<div class="exambar" data-t="examBar"></div>
+<div class="modes" id="modes" role="group"></div>
+<div class="chips" id="chips" role="group"></div>
+
+<div class="panel">
+  <div class="screen">
+    <div class="qno" id="qno"></div>
+    <div class="ans" id="ans"></div>
+    <div class="kana" id="kana"></div>
+  </div>
+  <button class="big" id="play"><span class="face"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="playlbl"></span></span></button>
+  <div class="row">
+    <button class="btn" id="prev" data-t="prev"></button>
+    <button class="btn" id="slow" data-t="slow"></button>
+    <button class="btn solid" type="submit" form="form" id="check"></button>
+    <button class="btn" id="next" data-t="next"></button>
+  </div>
+</div>
+<div class="warn" id="warn" data-t="warn"></div>
+
+<form class="memo" id="form">
+  <div class="msg" id="msg"></div>
+  <div class="set">
+    <div><label for="rate" data-t="rateL"></label>
+      <select id="rate">
+        <option value="1" selected data-t="r1"></option>
+        <option value="0.85" data-t="r2"></option>
+        <option value="0.65" data-t="r3"></option>
+        <option value="0.4" data-t="r4"></option>
+      </select></div>
+    <div><label for="voice" data-t="voiceL"></label>
+      <select id="voice"></select>
+      <small id="vhint" style="display:none;color:var(--mute)" data-t="vhint"></small></div>
+  </div>
+  <div class="score"><span><b id="ok">0</b><span data-t="sOk"></span></span><span><b id="tot">0</b><span data-t="sTot"></span></span><span><b id="streak">0</b><span data-t="sStreak"></span></span><span><b id="avg">–</b><span data-t="sAvg"></span></span><span><b id="eacc">–</b><span data-t="sExam"></span></span><button class="clear" type="button" id="clear" data-t="clear"></button></div>
+</form>
+
+<section class="memo ana">
+  <h2 data-t="anaH"></h2>
+  <div id="anabody"></div>
+</section>
+
+<div class="tip" id="tip"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+
+/* ---------- 读音表（课本写法，含音变） ---------- */
+const ONE=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+const JUU=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう'];
+const HYAKU=['','ひゃく','にひゃく','さんびゃく','よんひゃく','ごひゃく','ろっぴゃく','ななひゃく','はっぴゃく','きゅうひゃく'];
+const SEN=['','せん','にせん','さんぜん','よんせん','ごせん','ろくせん','ななせん','はっせん','きゅうせん'];
+const HOUR=['','いちじ','にじ','さんじ','よじ','ごじ','ろくじ','しちじ','はちじ','くじ','じゅうじ','じゅういちじ','じゅうにじ'];
+const MU=['','いっぷん','にふん','さんぷん','よんぷん','ごふん','ろっぷん','ななふん','はっぷん','きゅうふん'];
+const MON=['','いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'];
+const DAY=['','ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか','じゅういちにち','じゅうににち','じゅうさんにち','じゅうよっか','じゅうごにち','じゅうろくにち','じゅうしちにち','じゅうはちにち','じゅうくにち','はつか','にじゅういちにち','にじゅうににち','にじゅうさんにち','にじゅうよっか','にじゅうごにち','にじゅうろくにち','にじゅうしちにち','にじゅうはちにち','にじゅうくにち','さんじゅうにち','さんじゅういちにち'];
+const WK=['にちようび','げつようび','かようび','すいようび','もくようび','きんようび','どようび'];
+const WKJ=['日','月','火','水','木','金','土'];
+const DIM=[0,31,28,31,30,31,30,31,31,30,31,30,31];
+
+/* 0–9999 的读法，按单位拆开；inMan=在“万”前面（1000 读 いっせん） */
+function u4(n,inMan){
+  const th=Math.floor(n/1000),h=Math.floor(n%1000/100),t=Math.floor(n%100/10),u=n%10,p=[];
+  if(th)p.push(inMan&&th===1?'いっせん':SEN[th]);
+  if(h)p.push(HYAKU[h]);
+  if(t)p.push(JUU[t]);
+  if(u)p.push(ONE[u]);
+  return p;
+}
+function numParts(n){
+  const man=Math.floor(n/10000),rest=n%10000,p=[];
+  if(man){const m=u4(man,true);m[m.length-1]+='まん';p.push(...m)}
+  p.push(...u4(rest,false));
+  return p;
+}
+/* 音变标签：用来做错题分析 */
+function moneyTags(n){
+  const t=[],man=Math.floor(n/10000),rest=n%10000;
+  for(const g of [man,rest]){if(!g)continue;
+    const h=Math.floor(g%1000/100),th=Math.floor(g/1000);
+    if(h===3||h===6||h===8)t.push('y'+h);
+    if(th===3||th===8)t.push('s'+th);
+  }
+  if(man)t.push('man');
+  if(man>=1000&&Math.floor(man/1000)===1)t.push('issen');
+  return [...new Set(t)];
+}
+
+/* ---------- 出题 ---------- */
+const CATS=['age','grade','time','money','date','week'];
+const GEN={
+  age(){
+    const n=Math.random()<.5?18+rnd(13):1+rnd(99);
+    const t=Math.floor(n/10),u=n%10,tags=[];let parts;
+    if(n===20){parts=['はたち'];tags.push('a20')}
+    else if(u===0){parts=[JUU[t].replace(/じゅう$/,'じゅっさい')];tags.push('a0')}
+    else{
+      const last=u===1?'いっさい':u===8?'はっさい':ONE[u]+'さい';
+      if(u===1)tags.push('a1');if(u===8)tags.push('a8');
+      parts=t?[JUU[t],last]:[last];
+    }
+    return{v:{n},parts,tags,say:n===20?'はたち':n+'歳'};
+  },
+  grade(){const n=1+rnd(4);return{v:{n},parts:[['','いちねんせい','にねんせい','さんねんせい','よねんせい'][n]],tags:n===4?['g4']:[],say:n+'年生'}},
+  time(){
+    const h=1+rnd(12),m=Math.random()<.12?0:rnd(60),tags=[];
+    if(h===4||h===7||h===9)tags.push('h'+h);
+    const parts=[HOUR[h]];
+    if(m===30&&Math.random()<.5){parts.push('はん');tags.push('han')}
+    else if(m){
+      const t=Math.floor(m/10),u=m%10;
+      if(u===0){parts.push(JUU[t].replace(/じゅう$/,'じゅっぷん'));tags.push('m0')}
+      else{parts.push(JUU[t]+MU[u]);if([1,3,4,6,8].includes(u))tags.push('m'+u)}
+    }
+    return{v:{h,m},parts,tags,say:h+'時'+(parts[1]==='はん'?'半':m?m+'分':'')};
+  },
+  money(){
+    const L=1+rnd(8),k=Math.min(L,1+rnd(3));
+    let s=String(1+rnd(9));for(let i=1;i<k;i++)s+=rnd(10);
+    const n=parseInt(s.padEnd(L,'0'),10);
+    return{v:{n},parts:[...numParts(n),'えん'],tags:moneyTags(n),say:n+'円'};
+  },
+  date(){
+    const mo=1+rnd(12),d=Math.random()<.45?pick([1,2,3,4,5,6,7,8,9,10,14,20,24]):1+rnd(DIM[mo]),tags=[];
+    if(mo===4||mo===7||mo===9)tags.push('mo'+mo);
+    if(d<=10||d===14||d===20||d===24)tags.push('d'+d);
+    return{v:{mo,d},parts:[MON[mo],DAY[d]],tags,say:mo+'月'+d+'日'};
+  },
+  week(){const w=rnd(7);return{v:{w},parts:[WK[w]],tags:['w'+w],say:WKJ[w]+'曜日'}}
+};
+/* 选择题的干扰项：故意用容易听混的读音 */
+const CONF_H={1:[7,8],4:[7,8],7:[1,4],8:[1,4],9:[5,1]},CONF_MO={4:[7,8],7:[1,4],9:[5,1],1:[7],8:[4]};
+const CONF_D={1:[7,10],2:[20,10],3:[6,8],4:[8,14,24],5:[9,15],6:[3,16],7:[1,17],8:[4,18],9:[5,19],10:[20,2],14:[24,4],20:[2,10,24],24:[14,4,20]};
+function mutate(cat,v){
+  const near=(n,lo,hi)=>{let x;do{x=n+pick([-1,1,-10,10])}while(x<lo||x>hi);return x};
+  if(cat==='age'){const n=v.n,u=n%10,t=Math.floor(n/10);
+    const c=[near(n,1,99)];if(u===1)c.push(n+7);if(u===8)c.push(n-7);if(t&&u&&t!==u)c.push(u*10+t);if(n===20)c.push(2,21,28);
+    return{n:pick(c.filter(x=>x>=1&&x<=99))}}
+  if(cat==='grade')return{n:1+rnd(4)};
+  if(cat==='time'){const h=v.h,m=v.m;
+    if(Math.random()<.5)return{h:pick(CONF_H[h]||[h===12?11:h+1,h===1?2:h-1]),m};
+    const u=m%10,t=Math.floor(m/10);let nm=Math.random()<.6?t*10+pick([1,3,4,6,7,8].filter(x=>x!==u)):near(m,0,59);
+    return{h,m:Math.min(59,nm)}}
+  if(cat==='money'){const s=String(v.n);const r=Math.random();
+    if(r<.25&&v.n>=10)return{n:Math.floor(v.n/10)};
+    if(r<.45&&v.n<10000000)return{n:v.n*10};
+    const nz=[...s].map((c,i)=>c!=='0'?i:-1).filter(i=>i>=0),i=pick(nz),d=+s[i];
+    const nd=pick(({3:[8,6],6:[8,3],8:[6,3],1:[7,4],4:[7,1],7:[1,4]})[d]||[d===9?8:d+1]);
+    return{n:parseInt(s.slice(0,i)+nd+s.slice(i+1),10)}}
+  if(cat==='date'){const mo=v.mo,d=v.d;
+    if(Math.random()<.4){const m2=pick(CONF_MO[mo]||[mo===12?11:mo+1]);return{mo:m2,d:Math.min(d,DIM[m2])}}
+    const d2=pick(CONF_D[d]||[d+1>DIM[mo]?d-1:d+1,d>10?d-10:d+10].filter(x=>x>=1&&x<=DIM[mo]));
+    return{mo,d:d2>=1&&d2<=DIM[mo]?d2:(d===1?2:d-1)}}
+  if(cat==='week')return{w:rnd(7)};
+}
+function makeOpts(cat,v){
+  const k=x=>JSON.stringify(x),seen=new Set([k(v)]),o=[v];let guard=0;
+  while(o.length<4&&guard++<200){const c=mutate(cat,v);if(c&&!seen.has(k(c))){seen.add(k(c));o.push(c)}}
+  /* 极少数情况（比如 2円、99岁）凑不够 4 个，就随机补 */
+  while(o.length<4&&guard++<400){const c=GEN[cat]().v;if(!seen.has(k(c))){seen.add(k(c));o.push(c)}}
+  for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}
+  return o;
+}
+/* 自己写模式：平假名或罗马音都算对；じゅっ／じっ 两种写法都接受 */
+const kata2hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const clean=s=>kata2hira(s.trim().toLowerCase()).replace(/[\s、。・,.'’\-]/g,'');
+const rnorm=s=>s.replace(/[ōô]/g,'o').replace(/[ūû]/g,'u').replace(/ou/g,'o').replace(/oo/g,'o').replace(/uu/g,'u');
+function readings(h){
+  const base=h.parts.join(''),alts=new Set([base]);
+  if(h.cat==='time'&&h.v.m===30){alts.add(HOUR[h.v.h]+'はん');alts.add(HOUR[h.v.h]+'さんじゅっぷん')}
+  if(h.cat==='age'&&h.v.n===20)alts.add('にじゅっさい');
+  for(const a of [...alts])alts.add(a.replace(/じゅっ/g,'じっ'));
+  return [...alts];
+}
+function writeOk(h,txt){
+  const t=clean(txt),R=readings(h);
+  if(/[a-z]/.test(t))return R.some(r=>rnorm(romaji(r).toLowerCase())===rnorm(t));
+  return R.includes(t);
+}
+/* 答案输入格：k=字段名，max=最大值 */
+const FIELDS={
+  age:[{k:'n',max:99}],grade:[{k:'n',max:4}],time:[{k:'h',max:12},{k:'m',max:59,pad:2}],
+  money:[{k:'n',max:99999999,w:1}],date:[{k:'mo',max:12},{k:'d',max:31}],week:[]
+};
+const fmt={
+  age:v=>`${v.n}歳`,grade:v=>`${v.n}年生`,time:v=>`${v.h}:${String(v.m).padStart(2,'0')}`,
+  money:v=>`${Number(v.n).toLocaleString('en-US')}円`,date:v=>`${v.mo}月${v.d}日`,week:v=>`${WKJ[v.w]}曜日`
+};
+
+/* ---------- 假名转罗马音（英文界面用） ---------- */
+const KR={あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',が:'ga',ぎ:'gi',ぐ:'gu',げ:'ge',ご:'go',さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',ざ:'za',じ:'ji',ず:'zu',ぜ:'ze',ぞ:'zo',た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',だ:'da',で:'de',ど:'do',な:'na',に:'ni',ぬ:'nu',ね:'ne',の:'no',は:'ha',ひ:'hi',ふ:'fu',へ:'he',ほ:'ho',ば:'ba',び:'bi',ぶ:'bu',べ:'be',ぼ:'bo',ぱ:'pa',ぴ:'pi',ぷ:'pu',ぺ:'pe',ぽ:'po',ま:'ma',み:'mi',む:'mu',め:'me',も:'mo',や:'ya',ゆ:'yu',よ:'yo',ら:'ra',り:'ri',る:'ru',れ:'re',ろ:'ro',わ:'wa',を:'o',ん:'n'};
+function romaji(s){
+  let o='';
+  for(let i=0;i<s.length;i++){
+    const c=s[i],nx=s[i+1];
+    if(c==='っ'){const r=KR[s[i+1]]||'';o+=r.startsWith('ch')?'t':r[0]||'';continue}
+    if(nx&&'ゃゅょ'.includes(nx)&&KR[c]){
+      const v={ゃ:'a',ゅ:'u',ょ:'o'}[nx],r=KR[c];
+      o+=(/^(shi|chi|ji)$/.test(r)?r.slice(0,-1):r.slice(0,-1)+'y')+v;i++;continue;
+    }
+    o+=KR[c]??c;
+  }
+  return o.replace(/ou/g,'ō').replace(/uu/g,'ū').replace(/oo/g,'ō');
+}
+
+/* ---------- 文字（中文 / English） ---------- */
+const CATN={zh:{age:'年龄',grade:'年级',time:'时间',money:'价钱',date:'日期',week:'星期'},en:{age:'Age',grade:'Year in school',time:'Time',money:'Price',date:'Date',week:'Day of week'}};
+const WKN={zh:['周日','周一','周二','周三','周四','周五','周六'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const TAG={
+  a1:['～いっさい',{zh:'尾数是 1 的岁数',en:'ages ending in 1'}],a8:['～はっさい',{zh:'尾数是 8 的岁数',en:'ages ending in 8'}],
+  a0:['～じゅっさい',{zh:'整十岁',en:'ages 10, 30, 40…'}],a20:['はたち',{zh:'20 岁',en:'age 20'}],
+  g4:['よねんせい',{zh:'四年级',en:'4th year'}],
+  h4:['よじ',{zh:'4 点',en:"4 o'clock"}],h7:['しちじ',{zh:'7 点',en:"7 o'clock"}],h9:['くじ',{zh:'9 点',en:"9 o'clock"}],
+  m1:['～いっぷん',{zh:'尾数 1 分',en:'minutes ending in 1'}],m3:['～さんぷん',{zh:'尾数 3 分',en:'minutes ending in 3'}],
+  m4:['～よんぷん',{zh:'尾数 4 分',en:'minutes ending in 4'}],m6:['～ろっぷん',{zh:'尾数 6 分',en:'minutes ending in 6'}],
+  m8:['～はっぷん',{zh:'尾数 8 分',en:'minutes ending in 8'}],m0:['～じゅっぷん',{zh:'整十分钟',en:'10, 20, 30… minutes'}],han:['はん',{zh:'半（30 分）',en:'half past'}],
+  y3:['さんびゃく',{zh:'300',en:'300'}],y6:['ろっぴゃく',{zh:'600',en:'600'}],y8:['はっぴゃく',{zh:'800',en:'800'}],
+  s3:['さんぜん',{zh:'3000',en:'3,000'}],s8:['はっせん',{zh:'8000',en:'8,000'}],man:['～まん',{zh:'万以上的价钱',en:'prices of 10,000+'}],issen:['いっせんまん',{zh:'一千万',en:'10,000,000'}],
+  mo4:['しがつ',{zh:'4 月',en:'April'}],mo7:['しちがつ',{zh:'7 月',en:'July'}],mo9:['くがつ',{zh:'9 月',en:'September'}],
+  d14:['じゅうよっか',{zh:'14 日',en:'14th'}],d20:['はつか',{zh:'20 日',en:'20th'}],d24:['にじゅうよっか',{zh:'24 日',en:'24th'}]
+};
+for(let d=1;d<=10;d++)TAG['d'+d]=[DAY[d],{zh:d+' 日',en:['','1st','2nd','3rd'][d]||d+'th'}];
+for(let w=0;w<7;w++)TAG['w'+w]=[WK[w],{zh:WKN.zh[w],en:WKN.en[w]}];
+
+const I18N={
+zh:{title:'日语数字听力复习',sub:'Genki 第1–4课：年龄、年级、时间、价钱、日期、星期',examBar:'考试模式：每题只能播放 2 次，不能慢速、不能分段重听。',play:'播放',prev:'← 上一题',slow:'慢速再听',check:'对答案',next:'下一题 →',
+ warn:'这个浏览器找不到日语语音。iPhone 请在 设置 → 辅助功能 → 朗读内容 → 声音 里下载日语声音，或者换 Safari / Chrome 打开。',
+ rateL:'语速',r1:'正常（连着念）',r2:'稍慢（每段停约 0.3 秒）',r3:'慢（每段停约 0.6 秒）',r4:'很慢（每段停约 1 秒）',
+ voiceL:'日语声音（只显示增强版）',vhint:'没找到增强版声音，先显示全部。在 系统设置 → 辅助功能 → 朗读内容 → 管理声音 → 日语 里下载 Kyoko（增强版），刷新页面后就只会显示增强版。',
+ sOk:'答对',sTot:'总题数',sStreak:'连对',sAvg:'平均每题听几次',sExam:'考试模式正确率',clear:'清空记录',clear2:'再点一次确认清空',anaH:'错题分析（考试模式）',
+ langBtn:'English',examBtn:on=>'考试模式：'+(on?'开':'关'),pickOne:'至少要选一个题型。',modeN:{fill:'听力・填空',choice:'听力・选择',write:'自己写读法'},writePh:'用平假名写读法（也可以打罗马音）',afterAns:'答完可听',hMode:'各模式的错误率',pickOpt:'点一个选项，或者按键盘 1–4。',
+ qno:(i,n,old,c)=>`第 ${i} 题 · ${c}`+(old?` / 共 ${n} 题（在看以前的题）`:''),
+ examTag:'【考试模式】',allRight:'全对！',wrong:(g,c)=>`你写的：${g}　正确答案：${c}`,plays:n=>`　这题听了 ${n} 次。`,
+ left:n=>`剩 ${n} 次`,nth:n=>`第 ${n} 次`,online:'（在线）',typeFirst:'先听，再把答案填进格子。',
+ unit:{age:['','岁'],grade:['','年级'],money:['¥',''],date:['月','日'],time:[':','']},
+ aNeed:(l,h)=>`再做 ${l} 道考试模式的题就会出现分析（现在 ${h} 道）。只统计考试模式答过的题。`,
+ aSum:(e,r,p)=>`考试模式做了 ${e} 题，答对 ${r} 题（${p}）。`,aPerfect:'目前全对，继续保持！',
+ aWeakCat:l=>`最弱的题型：${l}。`,aWeakTag:l=>`最容易听错的读法：${l}。`,aNoTag:'目前看不出特别容易错的音变，题目做得越多越准。',sep:'、',
+ hCat:'各题型的错误率',hTag:'音变读法的错误率',hRecent:'最近听错的',wrongN:(w,n)=>`${w}/${n} 错`,
+ tagNote:'只列出出现过至少 2 次、错过的读法。',tagNone:'数据还不够，每种读法至少要出现 2 次才统计。',recent:(c,a,g)=>`${c}：${a} → 写成 ${g}`,noRecent:'还没有听错的题。',blank:'没写',
+ tip:`<h3>读法提醒（红字是容易错的音变）</h3>
+<div class="scroll"><table>
+<tr><td>时间</td><td><b>よじ</b> 4点</td><td><b>しちじ</b> 7点</td><td><b>くじ</b> 9点</td><td>はん 半</td></tr>
+<tr><td>分</td><td><b>いっぷん</b> 1</td><td><b>さんぷん</b> 3</td><td><b>よんぷん</b> 4</td><td><b>ろっぷん</b> 6</td><td><b>はっぷん</b> 8</td><td><b>じゅっぷん</b> 10</td></tr>
+<tr><td>百</td><td><b>さんびゃく</b> 300</td><td><b>ろっぴゃく</b> 600</td><td><b>はっぴゃく</b> 800</td></tr>
+<tr><td>千・万</td><td><b>さんぜん</b> 3000</td><td><b>はっせん</b> 8000</td><td>いちまん 1万</td><td><b>いっせんまん</b> 1000万</td></tr>
+<tr><td>岁</td><td><b>いっさい</b> 1</td><td><b>はっさい</b> 8</td><td><b>じゅっさい</b> 10</td><td><b>はたち</b> 20</td></tr>
+<tr><td>月</td><td><b>しがつ</b> 4月</td><td><b>しちがつ</b> 7月</td><td><b>くがつ</b> 9月</td></tr>
+<tr><td>日</td><td><b>ついたち</b> 1</td><td><b>ふつか</b> 2</td><td><b>みっか</b> 3</td><td><b>よっか</b> 4</td><td><b>いつか</b> 5</td></tr>
+<tr><td></td><td><b>むいか</b> 6</td><td><b>なのか</b> 7</td><td><b>ようか</b> 8</td><td><b>ここのか</b> 9</td><td><b>とおか</b> 10</td></tr>
+<tr><td></td><td><b>じゅうよっか</b> 14</td><td><b>はつか</b> 20</td><td><b>にじゅうよっか</b> 24</td></tr>
+<tr><td>星期</td><td>にちようび 日</td><td>げつようび 月</td><td>かようび 火</td><td>すいようび 水</td></tr>
+<tr><td></td><td>もくようび 木</td><td>きんようび 金</td><td>どようび 土</td></tr>
+</table></div>
+<p>三种模式：<b style="color:inherit">听力・填空</b>听完把数字填进格子；<b style="color:inherit">听力・选择</b>听完从 4 个选项里选（键盘 1–4）；<b style="color:inherit">自己写读法</b>看数字写读法，平假名或罗马音都可以，答完可以听正确读音。</p><p>填空时键盘直接打数字就会填进格子，回车对答案，再按回车下一题。时间的分钟是 0 也可以不填。像 1:05 这种，打完 1 之后按冒号、空格或者 Tab 跳到分钟格。</p>
+<p>本站用 GoatCounter 统计匿名的访问次数和答题次数，不收集任何个人信息，你的答题记录只保存在你自己的浏览器里。</p>
+<a class="sister" href="https://cersei7.github.io/Japanese-telephone-number-listening-practice/">→ 电话号码听力练习</a>`},
+en:{title:'Japanese Numbers Listening Review',sub:'Genki Lessons 1–4: age, year in school, time, prices, dates, days of the week',examBar:'Exam mode: each question can be played only 2 times. Slow replay is off.',play:'Play',prev:'← Previous',slow:'Replay slowly',check:'Check',next:'Next →',
+ warn:'No Japanese voice found in this browser. On iPhone, go to Settings → Accessibility → Spoken Content → Voices and download a Japanese voice, or open this page in Safari / Chrome.',
+ rateL:'Speed',r1:'Normal (continuous)',r2:'A bit slower (~0.3 s pauses)',r3:'Slow (~0.6 s pauses)',r4:'Very slow (~1 s pauses)',
+ voiceL:'Japanese voice (enhanced only)',vhint:'No enhanced voice found, so all voices are shown. On a Mac, go to System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Japanese, download Kyoko (Enhanced), then reload this page.',
+ sOk:'correct',sTot:'answered',sStreak:'streak',sAvg:'avg. plays per question',sExam:'exam-mode accuracy',clear:'Clear records',clear2:'Click again to clear',anaH:'Mistake analysis (exam mode)',
+ langBtn:'中文',examBtn:on=>'Exam mode: '+(on?'On':'Off'),pickOne:'Pick at least one topic.',modeN:{fill:'Listen & type',choice:'Listen & choose',write:'Write the reading'},writePh:'Type the reading in hiragana or romaji',afterAns:'Answer first',hMode:'Error rate by mode',pickOpt:'Click an option, or press 1–4.',
+ qno:(i,n,old,c)=>`Question ${i} · ${c}`+(old?` of ${n} (reviewing)`:''),
+ examTag:'[Exam] ',allRight:'All correct!',wrong:(g,c)=>`You wrote: ${g}   Answer: ${c}`,plays:n=>`   Played ${n} time${n===1?'':'s'}.`,
+ left:n=>`${n} left`,nth:n=>`Play #${n}`,online:' (online)',typeFirst:'Listen first, then fill in the boxes.',
+ unit:{age:['','years old'],grade:['Year',''],money:['¥',''],date:['month','day'],time:[':','']},
+ aNeed:(l,h)=>`Answer ${l} more in exam mode to see the analysis (${h} so far). Only exam-mode answers are counted.`,
+ aSum:(e,r,p)=>`${e} questions in exam mode, ${r} correct (${p}). `,aPerfect:'No mistakes so far. Keep it up!',
+ aWeakCat:l=>`Weakest topic: ${l}. `,aWeakTag:l=>`Readings you miss most: ${l}.`,aNoTag:'No reading stands out yet; this gets more reliable as you answer more.',sep:', ',
+ hCat:'Error rate by topic',hTag:'Error rate by special reading',hRecent:'Recent mistakes',wrongN:(w,n)=>`${w}/${n} wrong`,
+ tagNote:'Only readings heard at least twice and missed at least once.',tagNone:'Not enough data yet; each reading must come up at least twice.',recent:(c,a,g)=>`${c}: ${a} → you wrote ${g}`,noRecent:'No mistakes yet.',blank:'blank',
+ tip:`<h3>Readings to watch (red = irregular sound changes)</h3>
+<div class="scroll"><table>
+<tr><td>Hours</td><td><b>よじ yoji</b> 4</td><td><b>しちじ shichiji</b> 7</td><td><b>くじ kuji</b> 9</td><td>はん han = :30</td></tr>
+<tr><td>Minutes</td><td><b>いっぷん</b> 1</td><td><b>さんぷん</b> 3</td><td><b>よんぷん</b> 4</td><td><b>ろっぷん</b> 6</td><td><b>はっぷん</b> 8</td><td><b>じゅっぷん</b> 10</td></tr>
+<tr><td>Hundreds</td><td><b>さんびゃく</b> 300</td><td><b>ろっぴゃく</b> 600</td><td><b>はっぴゃく</b> 800</td></tr>
+<tr><td>Thousands</td><td><b>さんぜん</b> 3,000</td><td><b>はっせん</b> 8,000</td><td>いちまん 10,000</td><td><b>いっせんまん</b> 10,000,000</td></tr>
+<tr><td>Age</td><td><b>いっさい</b> 1</td><td><b>はっさい</b> 8</td><td><b>じゅっさい</b> 10</td><td><b>はたち</b> 20</td></tr>
+<tr><td>Months</td><td><b>しがつ</b> Apr</td><td><b>しちがつ</b> Jul</td><td><b>くがつ</b> Sep</td></tr>
+<tr><td>Days</td><td><b>ついたち</b> 1</td><td><b>ふつか</b> 2</td><td><b>みっか</b> 3</td><td><b>よっか</b> 4</td><td><b>いつか</b> 5</td></tr>
+<tr><td></td><td><b>むいか</b> 6</td><td><b>なのか</b> 7</td><td><b>ようか</b> 8</td><td><b>ここのか</b> 9</td><td><b>とおか</b> 10</td></tr>
+<tr><td></td><td><b>じゅうよっか</b> 14</td><td><b>はつか</b> 20</td><td><b>にじゅうよっか</b> 24</td></tr>
+<tr><td>Weekdays</td><td>にちようび Sun</td><td>げつようび Mon</td><td>かようび Tue</td><td>すいようび Wed</td></tr>
+<tr><td></td><td>もくようび Thu</td><td>きんようび Fri</td><td>どようび Sat</td></tr>
+</table></div>
+<p>Three modes: <b style="color:inherit">Listen &amp; type</b> fills the boxes with what you hear; <b style="color:inherit">Listen &amp; choose</b> picks from 4 options (keys 1–4); <b style="color:inherit">Write the reading</b> shows the number and you type its reading in hiragana or romaji, then you can listen to the answer.</p><p>Type digits on your keyboard and they fill the boxes; Enter checks, Enter again goes to the next question. You can leave the minutes empty when it is on the hour. For times like 1:05, type 1, then press colon, space or Tab to jump to the minutes.</p>
+<p>This site uses GoatCounter to count anonymous visits and answers. No personal information is collected; your records stay in your own browser.</p>
+<a class="sister" href="https://cersei7.github.io/Japanese-telephone-number-listening-practice/">→ Phone number listening practice</a>`}
+};
+let lang='en';try{lang=localStorage.getItem('kazuLang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){}
+if(!I18N[lang])lang='en';
+const T=k=>I18N[lang][k];
+const tagName=id=>{const t=TAG[id];return t?`${t[0]}（${t[1][lang]}）`:id};
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh':'en';document.title=T('title');
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=T(el.dataset.t);
+  $('tip').innerHTML=T('tip');
+  $('lang').textContent=T('langBtn');$('play').setAttribute('aria-label',T('play'));
+  renderChips();renderModes();
+}
+
+/* ---------- 声音 ---------- */
+let jaVoice=null,run=0;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const all=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));
+  const hq=all.filter(v=>/enhanced|premium|增强|增強|高品質|拡張/i.test(v.name+' '+v.voiceURI));
+  const vs=hq.length?hq:all.slice().sort((x,y)=>(/kyoko/i.test(y.name)?1:0)-(/kyoko/i.test(x.name)?1:0));
+  $('vhint').style.display=hq.length||!all.length?'none':'block';
+  let saved='';try{saved=localStorage.getItem('denwaVoiceURI')||''}catch(e){}
+  jaVoice=vs.find(v=>v.voiceURI===saved)||vs.find(v=>/kyoko/i.test(v.name))||vs[0]||null;
+  const sel=$('voice');sel.innerHTML='';
+  for(const v of vs){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+(v.localService?'':T('online'));if(v===jaVoice)o.selected=true;sel.appendChild(o)}
+  $('warn').style.display=(speechSynthesis.getVoices().length&&!jaVoice)?'block':'none';
+}
+$('voice').addEventListener('change',e=>{
+  jaVoice=speechSynthesis.getVoices().find(v=>v.voiceURI===e.target.value)||jaVoice;
+  try{localStorage.setItem('denwaVoiceURI',e.target.value)}catch(x){}
+  speakParts(['しがつ','ここのか'],1,'4月9日');
+});
+function say(text,onend){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;
+  u.onend=onend;u.onerror=onend;speechSynthesis.speak(u);
+}
+/* 正常：一次念完；慢速：按单位一段一段念，中间停顿 */
+/* 正常速度交给语音的是数字＋汉字（如 4月9日、38500円），语调最自然；
+   纯假名会被念得平平的、像电音。慢速才按假名一段一段念 */
+function speakParts(parts,rate,natural){
+  if(!('speechSynthesis' in window)){$('warn').style.display='block';return}
+  speechSynthesis.cancel();
+  const id=++run;
+  if(rate>=1){say(natural||parts.join(' '));return}
+  const gap=Math.round(120+(1-rate)*1400);let i=0;
+  const step=()=>{if(id!==run||i>=parts.length)return;say(parts[i++],()=>{if(id===run)setTimeout(step,gap)})};
+  step();
+}
+
+/* ---------- 状态 ---------- */
+const hist=[];let idx=-1,ok=0,tot=0,streak=0,exam=false,done=false;const LIMIT=2;
+let on=new Set(CATS),mode='fill';
+try{const m=localStorage.getItem('kazuMode');if(['fill','choice','write'].includes(m))mode=m}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('kazuCats')||'null');if(Array.isArray(c)){const f=c.filter(x=>CATS.includes(x));if(f.length)on=new Set(f)}}catch(e){}
+const KEY='kazuData1';
+function save(){saveTyped();try{localStorage.setItem(KEY,JSON.stringify({hist,idx,ok,tot,streak,exam}))}catch(e){}}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!d||!Array.isArray(d.hist))return false;
+    hist.push(...d.hist.filter(h=>h&&CATS.includes(h.cat)&&h.v&&Array.isArray(h.parts)).map(h=>({mode:'fill',...h})));
+    if(!hist.length)return false;
+    idx=Math.min(Math.max(0,d.idx|0),hist.length-1);ok=d.ok|0;tot=d.tot|0;streak=d.streak|0;
+    if(d.exam)setExam(true);return true}catch(e){return false}
+}
+
+/* ---------- 模式和题型选择 ---------- */
+function renderModes(){
+  $('modes').innerHTML=['fill','choice','write'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${mode===m}">${T('modeN')[m]}</button>`).join('');
+}
+/* 当前题还没开始答，就换成新模式/题型重新出题 */
+function untouched(h){return h&&!h.res&&!h.plays&&!(h.typed||[]).some(Boolean)&&!inputs().some(b=>b.value)}
+$('modes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
+  try{localStorage.setItem('kazuMode',mode)}catch(x){}
+  renderModes();
+  const h=hist[idx];if(idx===hist.length-1&&untouched(h)&&h.mode!==mode){hist.pop();idx=hist.length-1;next();save()}
+});
+function renderChips(){
+  $('chips').innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${c}" aria-pressed="${on.has(c)}">${CATN[lang][c]}</button>`).join('');
+}
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
+  if(on.has(c)){if(on.size===1){$('msg').textContent=T('pickOne');$('msg').className='msg';return}on.delete(c)}else on.add(c);
+  try{localStorage.setItem('kazuCats',JSON.stringify([...on]))}catch(x){}
+  renderChips();
+  const h=hist[idx];if(idx===hist.length-1&&untouched(h)&&!on.has(h.cat)){hist.pop();idx=hist.length-1;next();save()}
+});
+
+/* ---------- 答题区 ---------- */
+const inputs=()=>[...document.querySelectorAll('#ans input')];
+function renderAns(h){
+  const el=$('ans'),U=T('unit')[h.cat]||['',''];
+  if(h.mode==='write'){
+    const pr=`<div class="prompt">${fmt[h.cat](h.v)}</div>`;
+    if(h.res){el.innerHTML=pr+(h.right?`<span class="res ok kin">${escapeHtml(h.gotFmt)}</span>`:`<span class="res no kin">${escapeHtml(h.gotFmt)}</span>`);return}
+    el.innerHTML=pr+`<input type="text" class="kin" lang="ja" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i="0" placeholder="${escapeHtml(T('writePh'))}" aria-label="${escapeHtml(T('writePh'))}">`;
+    if(h.typed&&h.typed[0])el.querySelector('input').value=h.typed[0];
+    return;
+  }
+  if(h.mode==='choice'){
+    el.innerHTML=`<div class="opts">${h.opts.map((o,i)=>{
+      const isA=JSON.stringify(o)===JSON.stringify(h.v),cls=h.res?(isA?'ok':(String(i)===h.got?'no':'')):'';
+      return `<button type="button" data-o="${i}" class="${cls}" ${h.res?'disabled':''}><small>${i+1}</small>${fmt[h.cat](o)}</button>`}).join('')}</div>`;
+    return;
+  }
+  if(h.cat==='week'){
+    el.innerHTML=`<div class="wk">${WKJ.map((k,w)=>{
+      const cls=h.res?(w===h.v.w?'ok':(String(w)===h.got?'no':'')):'';
+      return `<button type="button" data-w="${w}" class="${cls}" ${h.res?'disabled':''}>${k}<small>${WKN[lang][w]}</small></button>`}).join('')}</div>`;
+    return;
+  }
+  if(h.res){
+    el.innerHTML=h.right?`<span class="res ok">${fmt[h.cat](h.v)}</span>`:`<span class="res no">${escapeHtml(h.gotFmt)}</span><span class="res ok">${fmt[h.cat](h.v)}</span>`;
+    return;
+  }
+  const F=FIELDS[h.cat];
+  const inp=(f,i)=>`<input type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-i="${i}" maxlength="${String(f.max).length}" class="${f.w?'w':''}" aria-label="${CATN[lang][h.cat]} ${i+1}">`;
+  let html='';
+  if(h.cat==='time')html=`${inp(F[0],0)}<span class="u">:</span>${inp(F[1],1)}`;
+  else if(h.cat==='date')html=lang==='zh'?`${inp(F[0],0)}<span class="u">月</span>${inp(F[1],1)}<span class="u">日</span>`:`<span class="u">${U[0]}</span>${inp(F[0],0)}<span class="u">${U[1]}</span>${inp(F[1],1)}`;
+  else html=(U[0]?`<span class="u">${U[0]}</span>`:'')+inp(F[0],0)+(U[1]?`<span class="u">${U[1]}</span>`:'');
+  el.innerHTML=html;
+  (h.typed||[]).forEach((v,i)=>{const b=inputs()[i];if(b)b.value=v});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* 这一格还能不能再打数字：已经到最大位数，或者再加一位会超过最大值 */
+function full(inp){
+  const h=hist[idx],f=FIELDS[h.cat][+inp.dataset.i];const v=inp.value;
+  if(!v)return false;if(v.length>=String(f.max).length)return true;
+  return parseInt(v+'0',10)>f.max;
+}
+const toDigits=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\D/g,'');
+function settle(b){
+  const all=inputs(),i=+b.dataset.i,f=FIELDS[hist[idx].cat][i],n=all[i+1];
+  b.value=toDigits(b.value).slice(0,b.maxLength);
+  if(n&&b.value.length>1&&parseInt(b.value,10)>f.max){n.value=(b.value.slice(-1)+n.value).slice(0,n.maxLength);b.value=b.value.slice(0,-1);n.focus();return}
+  if(full(b)&&n)n.focus();
+}
+$('ans').addEventListener('input',e=>{
+  const b=e.target.closest('input');if(!b||e.isComposing||b.classList.contains('kin'))return;
+  settle(b);
+});
+$('ans').addEventListener('keydown',e=>{
+  const b=e.target.closest('input');if(!b)return;const i=+b.dataset.i,all=inputs();
+  if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('form').requestSubmit()}
+  else if(b.classList.contains('kin'))return;
+  else if(e.key==='Backspace'&&!b.value&&i>0){e.preventDefault();all[i-1].focus()}
+  else if((e.key===':'||e.key===' '||e.key==='/'||e.key==='-'||e.key==='.')){e.preventDefault();if(all[i+1])all[i+1].focus()}
+});
+$('ans').addEventListener('click',e=>{
+  if(done)return;const b=e.target.closest('[data-w]');if(b)return submitWeek(+b.dataset.w);
+  const o=e.target.closest('[data-o]');if(o)submitOpt(+o.dataset.o);
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(e.target.closest&&e.target.closest('#ans input'))return;
+  if(e.key==='Enter'){if(e.target.tagName==='SELECT')return;e.preventDefault();e.target.blur&&e.target.blur();$('form').requestSubmit();return}
+  if(done||e.target.tagName==='SELECT')return;
+  const hh=hist[idx];
+  if(hh.mode==='choice'){if(/^[1-4]$/.test(e.key)){e.preventDefault();submitOpt(+e.key-1)}return}
+  if(hh.mode==='write'){const k=document.querySelector('#ans input.kin');if(k&&e.key.length===1&&!e.target.closest('input,textarea'))k.focus();return}
+  const all=inputs();if(!all.length)return;
+  if(/^[0-9]$/.test(e.key)){
+    const b=all.find(x=>!full(x));if(!b)return;e.preventDefault();
+    b.value=(b.value+e.key).slice(0,b.maxLength);b.focus();settle(b);
+  }else if([':',' ','/','-','.'].includes(e.key)){
+    const cur=all.filter(x=>x.value).pop();if(cur&&all[+cur.dataset.i+1]){e.preventDefault();all[+cur.dataset.i+1].focus()}
+  }else if(e.key==='Backspace'){
+    const f=all.filter(x=>x.value);if(!f.length)return;e.preventDefault();const l=f[f.length-1];l.value=l.value.slice(0,-1);l.focus();
+  }
+});
+function saveTyped(){const h=hist[idx];if(h&&!h.res&&h.mode!=='choice'&&(h.cat!=='week'||h.mode==='write'))h.typed=inputs().map(b=>b.value)}
+
+/* ---------- 显示一题 ---------- */
+function show(){
+  const h=hist[idx];
+  run++;if('speechSynthesis' in window)speechSynthesis.cancel();
+  done=!!h.res;
+  $('prev').disabled=idx===0;
+  $('qno').textContent=T('qno')(idx+1,hist.length,idx<hist.length-1,CATN[lang][h.cat]+' · '+T('modeN')[h.mode]);
+  renderAns(h);
+  if(h.res){
+    const rd=h.parts.join(' ');
+    $('kana').textContent=lang==='en'?`${rd}  ·  ${romaji(rd)}`:rd;
+    const ansTxt=h.mode==='write'?h.parts.join(' '):fmt[h.cat](h.v);
+    $('msg').textContent=(h.exam?T('examTag'):'')+(h.right?T('allRight'):T('wrong')(h.gotFmt,ansTxt))+(h.mode==='write'?'':T('plays')(h.plays||0));
+    $('msg').className='msg '+(h.right?'good':'bad');
+    $('check').textContent=T('next');
+  }else{
+    $('kana').textContent='';$('msg').textContent='';$('msg').className='msg';
+    $('check').textContent=T('check');
+  }
+  playUI();
+}
+function next(){
+  saveTyped();
+  if(idx<hist.length-1){idx++;show();if(!hist[idx].res&&!exam&&hist[idx].mode!=='write')playReq(1);return}
+  const cat=pick([...on]);
+  const q=GEN[cat]();
+  const h={cat,...q,plays:0,mode};
+  if(mode==='choice')h.opts=makeOpts(cat,q.v);
+  hist.push(h);idx=hist.length-1;show();
+}
+function prev(){if(idx>0){saveTyped();idx--;show();save()}}
+function playReq(mult){
+  const h=hist[idx];if(!h)return;
+  if(h.mode==='write'&&!h.res)return;
+  if(!h.res){
+    if(exam&&mult!==1)return;
+    if(exam&&h.plays>=LIMIT)return;
+    h.plays=(h.plays||0)+1;save();
+  }
+  playUI();speakParts(h.parts,parseFloat($('rate').value)*mult,h.say);
+}
+function playUI(){
+  const h=hist[idx];if(!h)return;
+  const live=!h.res,lock=exam&&live,left=LIMIT-(h.plays||0);
+  if(h.mode==='write'&&live){$('playlbl').textContent=T('afterAns');$('play').disabled=true;$('slow').disabled=true;return}
+  $('playlbl').textContent=lock?T('left')(Math.max(0,left)):(live&&h.plays?T('nth')(h.plays):T('play'));
+  $('play').disabled=lock&&left<=0;
+  $('slow').disabled=lock;
+}
+
+/* ---------- 对答案 ---------- */
+function finish(got,gotFmt,right){
+  const h=hist[idx];
+  Object.assign(h,{got,gotFmt,right,res:true,exam});
+  delete h.typed;
+  tot++;if(right){ok++;streak++}else streak=0;
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'num-'+h.mode+'-'+h.cat+'-'+(exam?'exam':'practice'),title:'Answer checked',event:true})}catch(x){}
+  $('ok').textContent=ok;$('tot').textContent=tot;$('streak').textContent=streak;
+  stats();show();save();
+}
+function submitOpt(i){
+  const h=hist[idx];if(done||h.mode!=='choice'||!h.opts[i])return;
+  const o=h.opts[i];finish(String(i),fmt[h.cat](o),JSON.stringify(o)===JSON.stringify(h.v));
+}
+function submitWeek(w){
+  const h=hist[idx];if(done||h.cat!=='week'||h.mode!=='fill')return;
+  finish(String(w),`${WKJ[w]}曜日`,w===h.v.w);
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(done){$('next').click();return}
+  const h=hist[idx];
+  if(h.mode==='choice'){$('msg').textContent=T('pickOpt');$('msg').className='msg';return}
+  if(h.mode==='write'){
+    const k=document.querySelector('#ans input.kin'),txt=k?k.value:'';
+    if(!clean(txt)){$('msg').textContent=T('writePh');$('msg').className='msg';if(k)k.focus();return}
+    finish(txt.trim(),txt.trim(),writeOk(h,txt));return;
+  }
+  if(h.cat==='week'){$('msg').textContent=T('typeFirst');$('msg').className='msg';return}
+  const vals=inputs().map(b=>b.value);
+  const need=h.cat==='time'?[vals[0]]:vals;
+  if(need.some(v=>!v)){$('msg').textContent=T('typeFirst');$('msg').className='msg';const b=inputs().find(x=>!x.value);if(b)b.focus();return}
+  const n=vals.map(v=>v===''?0:parseInt(v,10));
+  let right,g;
+  if(h.cat==='time'){right=n[0]===h.v.h&&n[1]===h.v.m;g={h:n[0],m:n[1]}}
+  else if(h.cat==='date'){right=n[0]===h.v.mo&&n[1]===h.v.d;g={mo:n[0],d:n[1]}}
+  else{right=n[0]===h.v.n;g={n:n[0]}}
+  finish(JSON.stringify(g),fmt[h.cat](g),right);
+});
+
+/* ---------- 统计与分析 ---------- */
+function stats(){
+  analyze();
+  const a=hist.filter(h=>h.res);
+  const L=a.filter(h=>h.mode!=='write');
+  $('avg').textContent=L.length?(L.reduce((t,h)=>t+(h.plays||0),0)/L.length).toFixed(1):'–';
+  const e=a.filter(h=>h.exam);
+  $('eacc').textContent=e.length?Math.round(e.filter(h=>h.right).length/e.length*100)+'%':'–';
+}
+function analyze(){
+  const E=hist.filter(h=>h.res&&h.exam),el=$('anabody');
+  if(E.length<3){el.innerHTML=`<p class="muted">${T('aNeed')(3-E.length,E.length)}</p>`;return}
+  const pc=x=>Math.round(x*100)+'%';
+  const row=(t,o)=>`<div class="r"><span class="t">${t}</span><span class="bar"><i style="width:${o.n?o.w/o.n*100:0}%"></i></span><span class="n">${T('wrongN')(o.w,o.n)}</span></div>`;
+  const cat={},tag={},md={};
+  for(const h of E){
+    const c=cat[h.cat]=cat[h.cat]||{n:0,w:0};c.n++;if(!h.right)c.w++;
+    const m=md[h.mode]=md[h.mode]||{n:0,w:0};m.n++;if(!h.right)m.w++;
+    for(const t of h.tags||[]){const o=tag[t]=tag[t]||{n:0,w:0};o.n++;if(!h.right)o.w++}
+  }
+  const R=E.filter(h=>h.right).length;
+  const cats=Object.entries(cat).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n);
+  const tags=Object.entries(tag).filter(([,o])=>o.n>=2&&o.w>=1).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n||b[1].w-a[1].w).slice(0,8);
+  let sum=T('aSum')(E.length,R,pc(R/E.length));
+  if(R===E.length)sum+=T('aPerfect');
+  else{
+    const weak=cats.filter(([,o])=>o.w).slice(0,1).map(([k])=>CATN[lang][k]);
+    if(weak.length)sum+=T('aWeakCat')(weak[0]);
+    const hot=tags.filter(([,o])=>o.w>=2).slice(0,2).map(([k])=>tagName(k));
+    sum+=hot.length?T('aWeakTag')(hot.join(T('sep'))):T('aNoTag');
+  }
+  const recent=E.filter(h=>!h.right).slice(-6).reverse();
+  el.innerHTML=`<div class="sum">${escapeHtml(sum)}</div>
+  <h3>${T('hCat')}</h3>${cats.map(([k,o])=>row(CATN[lang][k],o)).join('')}
+  ${Object.keys(md).length>1?`<h3>${T('hMode')}</h3>${Object.entries(md).map(([k,o])=>row(T('modeN')[k],o)).join('')}`:''}
+  <h3>${T('hTag')}</h3>${tags.length?tags.map(([k,o])=>row(tagName(k),o)).join('')+`<p class="muted">${T('tagNote')}</p>`:`<p class="muted">${T('tagNone')}</p>`}
+  <h3>${T('hRecent')}</h3>${recent.length?'<ul>'+recent.map(h=>`<li>${escapeHtml(T('recent')(CATN[lang][h.cat]+'・'+T('modeN')[h.mode],`${h.parts.join(' ')}（${fmt[h.cat](h.v)}）`,h.gotFmt))}</li>`).join('')+'</ul>':`<p class="muted">${T('noRecent')}</p>`}`;
+}
+
+/* ---------- 其他按钮 ---------- */
+function setExam(v){
+  exam=v;document.body.classList.toggle('exam',exam);
+  $('exam').setAttribute('aria-pressed',exam);$('exam').textContent=T('examBtn')(exam);
+}
+$('exam').addEventListener('click',()=>{setExam(!exam);playUI();save()});
+$('lang').addEventListener('click',()=>{
+  saveTyped();lang=lang==='zh'?'en':'zh';try{localStorage.setItem('kazuLang',lang)}catch(e){}
+  applyLang();setExam(exam);if(window.speechSynthesis)pickVoice();analyze();if(idx>=0)show();
+});
+let clearArm=false;
+$('clear').addEventListener('click',()=>{
+  if(!clearArm){clearArm=true;$('clear').textContent=T('clear2');setTimeout(()=>{clearArm=false;$('clear').textContent=T('clear')},3000);return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  hist.length=0;idx=-1;ok=tot=streak=0;clearArm=false;$('clear').textContent=T('clear');
+  $('ok').textContent=0;$('tot').textContent=0;$('streak').textContent=0;stats();next();save();
+});
+$('play').addEventListener('click',()=>playReq(1));
+$('slow').addEventListener('click',()=>playReq(0.7));
+$('next').addEventListener('click',()=>{const fresh=idx===hist.length-1;next();if(fresh&&!exam&&hist[idx].mode!=='write')playReq(1);save()});
+$('prev').addEventListener('click',prev);
+
+/* ---------- 启动 ---------- */
+applyLang();setExam(false);
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+if(load()){$('ok').textContent=ok;$('tot').textContent=tot;$('streak').textContent=streak;stats();show()}
+else{analyze();next();save()}
+window.__kazu={GEN,numParts,romaji,fmt,makeOpts,writeOk,readings};
+}
+</script>
+<script data-goatcounter="https://denwa-listening.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
